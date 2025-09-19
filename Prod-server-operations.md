@@ -50,3 +50,44 @@ sudo systemctl restart nginx
 ```
 
 7. https://dofuslab.io should show 503 Service Temporarily Unavailable
+
+## Troubleshooting
+
+### error: Could not fetch origin
+
+```
+(venv) jeremy@dofuslab:~/dofus-lab/client$ pm2 deploy production
+--> Deploying to production environment
+--> on host 134.209.168.215
+
+  ○ deploying origin/master
+  ○ executing pre-deploy-local
+  ○ hook pre-deploy
+  ○ fetching updates
+  ○ full fetch
+jeremy@134.209.168.215's password:
+Fetching origin
+Host key verification failed.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: Could not fetch origin
+
+  fetch failed
+
+Deploy failed
+Deploy failed with exit code: 1
+(venv) jeremy@dofuslab:~/dofus-lab/client$ git pull
+Warning: the ECDSA host key for 'github.com' differs from the key for the IP address '140.82.112.4'
+Offending key for IP in /home/jeremy/.ssh/known_hosts:5
+Matching host key in /home/jeremy/.ssh/known_hosts:7
+Are you sure you want to continue connecting (yes/no)? yes
+Already up to date.
+(venv) jeremy@dofuslab:~/dofus-lab/client$ ssh-keygen -R 140.82.112.4
+# Host 140.82.112.4 found: line 5
+/home/jeremy/.ssh/known_hosts updated.
+Original contents retained as /home/jeremy/.ssh/known_hosts.old
+```
+
+Run `git pull` then `ssh-keygen -R <offending IP address>`
